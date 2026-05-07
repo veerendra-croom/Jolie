@@ -1,0 +1,99 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", ui-serif, Georgia, serif;
+
+  /* Jolie Brand Colors - formalizing palettes */
+  --color-primary: #7f5614;
+  --color-primary-light: #c5934c;
+  --color-primary-dark: #4a2e00;
+  
+  --color-stone-50: #fcf9f8;
+  --color-stone-100: #f6f3f2;
+  --color-stone-200: #f0eded;
+  --color-stone-300: #eae7e7;
+  --color-stone-900: #1c1b1b;
+  --color-stone-950: #0c0b0b;
+
+  --color-surface: var(--color-stone-50);
+  --color-surface-dim: var(--color-stone-100);
+  --color-surface-bright: #ffffff;
+  
+  --color-on-surface: var(--color-stone-900);
+  --color-on-surface-muted: #504538;
+  
+  --color-accent: #47645b; /* Heritage Green */
+  --color-accent-warm: #d4c4b3; /* Sandy Beige */
+
+  /* Spacing System */
+  --spacing-pwa-margin: clamp(1rem, 5vw, 2.5rem);
+  --spacing-pwa-gutter: clamp(0.75rem, 3vw, 1.5rem);
+  --spacing-safe-bottom: 5rem;
+
+  /* Motion Primitives */
+  --ease-cinematic: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-luxury: cubic-bezier(0.19, 1, 0.22, 1);
+  
+  --animate-fade-in: fade-in 0.6s var(--ease-cinematic) forwards;
+  --animate-slide-up: slide-up 0.8s var(--ease-luxury) forwards;
+  --animate-scale-in: scale-in 0.4s var(--ease-luxury) forwards;
+
+  /* Shadows & Glass */
+  --shadow-editorial: 0 10px 30px -12px rgba(127, 86, 20, 0.1);
+  --shadow-floating: 0 20px 50px -15px rgba(0, 0, 0, 0.15);
+  
+  --radius-pwa: 2.5rem;
+  --radius-card: 1.5rem;
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slide-up {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+@keyframes scale-in {
+  from { transform: scale(0.95); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}
+
+@layer base {
+  body {
+    @apply bg-surface text-on-surface font-sans antialiased selection:bg-primary-dark selection:text-white;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* Shared Typography primitives */
+  .display-lg { @apply font-serif text-[clamp(2.5rem,10vw,4.5rem)] font-light leading-[0.95] -tracking-[0.04em] italic; }
+  .display-md { @apply font-serif text-[clamp(2rem,7vw,3.5rem)] font-light leading-[1.05] -tracking-[0.03em]; }
+  .headline-sm { @apply font-serif text-2xl font-medium leading-[1.3]; }
+  .body-lead { @apply font-sans text-xl font-normal leading-[1.6] text-on-surface-muted; }
+  .label-nano { @apply font-sans text-[10px] font-bold tracking-[0.2em] uppercase; }
+}
+
+/* Glass Morphism Primitives */
+.glass-surface {
+  @apply bg-white/40 backdrop-blur-xl border border-white/20;
+}
+
+.glass-dark {
+  @apply bg-stone-950/60 backdrop-blur-2xl border border-white/5;
+}
+
+.grain {
+  position: relative;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.65' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  opacity: 0.02;
+  pointer-events: none;
+}

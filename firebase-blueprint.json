@@ -1,0 +1,286 @@
+{
+  "entities": {
+    "users": {
+      "title": "User Profile",
+      "description": "Enterprise user identity with roles and guide economy data",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["guide", "traveler", "admin"] },
+        "bio": { "type": "string" },
+        "isVerified": { "type": "boolean" },
+        "verificationStatus": { "type": "string", "enum": ["none", "pending", "verified", "rejected"] },
+        "specialties": { "type": "array", "items": { "type": "string" } },
+        "languages": { "type": "array", "items": { "type": "string" } },
+        "pricing": { "type": "string" },
+        "availability": { "type": "string" },
+        "rating": { "type": "number" },
+        "reviewCount": { "type": "integer" },
+        "followerCount": { "type": "integer" },
+        "followingCount": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "stories": {
+      "title": "Narrative Story",
+      "description": "Curated travel story",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "authorId": { "type": "string" },
+        "authorName": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "resonanceCount": { "type": "integer" },
+        "status": { "type": "string", "enum": ["draft", "published", "archived", "awaiting_ai"] },
+        "reported": { "type": "boolean" },
+        "reportedBy": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["authorId", "title", "status", "createdAt", "updatedAt"]
+    },
+    "journal": {
+      "title": "User Journal",
+      "description": "Saved stories by users",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "storyId": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "storyId", "savedAt"]
+    },
+    "resonations": {
+      "title": "Story Resonance",
+      "description": "Likes/Interactions on stories",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "storyId": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "storyId", "timestamp"]
+    },
+    "bookings": {
+      "title": "Experience Booking",
+      "description": "Lifecycle-managed booking transaction",
+      "type": "object",
+      "properties": {
+        "guideId": { "type": "string" },
+        "customerId": { "type": "string" },
+        "status": { "type": "string", "enum": ["inquiry", "negotiation", "confirmed", "upcoming", "completed", "cancelled"] },
+        "date": { "type": "string" },
+        "guests": { "type": "integer" },
+        "customNotes": { "type": "string" },
+        "tourTitle": { "type": "string" },
+        "price": { "type": "number" },
+        "paymentStatus": { "type": "string", "enum": ["pending", "paid", "refunded"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["guideId", "customerId", "status", "date", "guests", "createdAt"]
+    },
+    "follows": {
+      "title": "Social Follow",
+      "description": "Follow relationship between users",
+      "type": "object",
+      "properties": {
+        "followerId": { "type": "string" },
+        "followingId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["followerId", "followingId", "createdAt"]
+    },
+    "reviews": {
+      "title": "Guide/Experience Review",
+      "description": "Traveler feedback and rating",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["guide", "story"] },
+        "rating": { "type": "number" },
+        "content": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "targetId", "targetType", "rating", "createdAt"]
+    },
+    "collections": {
+      "title": "Curated Collection",
+      "description": "Editorially curated groups of stories",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "image": { "type": "string" },
+        "storyIds": { "type": "array", "items": { "type": "string" } },
+        "type": { "type": "string", "enum": ["featured", "editorial", "regional"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "description", "storyIds", "createdAt"]
+    },
+    "analytics_events": {
+      "title": "Platform Analytics",
+      "description": "Granular engagement tracking",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "eventType": { "type": "string", "enum": ["view", "save", "share", "booking_start"] },
+        "targetId": { "type": "string" },
+        "targetType": { "type": "string", "enum": ["story", "guide", "collection"] },
+        "timestamp": { "type": "string", "format": "date-time" }
+      },
+      "required": ["eventType", "targetId", "targetType", "timestamp"]
+    },
+    "tours": {
+      "title": "Active Expedition",
+      "description": "Real-time journey session",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "title": { "type": "string" },
+        "status": { "type": "string", "enum": ["active", "completed"] },
+        "fragmentsCount": { "type": "integer" },
+        "startedAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "title", "status", "startedAt", "updatedAt"]
+    },
+    "moment_drafts": {
+      "title": "Tour Fragment",
+      "description": "Chronological media capture or note with enhanced metadata",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tourId": { "type": "string" },
+        "sectionId": { "type": "string" },
+        "type": { "type": "string", "enum": ["photo", "note", "voice", "video"] },
+        "content": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "sequenceIndex": { "type": "integer" },
+        "localSequence": { "type": "integer" },
+        "tags": { "type": "array", "items": { "type": "string" } },
+        "isImportant": { "type": "boolean" },
+        "isSkipped": { "type": "boolean" },
+        "version": { "type": "integer" },
+        "lastEditedBy": { "type": "string" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tourId", "type", "content", "timestamp"]
+    },
+    "timeline_sections": {
+      "title": "Timeline Section",
+      "description": "Organizational unit for grouping fragments in a tour",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "tourId": { "type": "string" },
+        "title": { "type": "string" },
+        "sequenceIndex": { "type": "integer" },
+        "isCollapsed": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "tourId", "title", "sequenceIndex", "createdAt"]
+    },
+    "captures": {
+      "title": "Modern Echo",
+      "description": "Publicly shared perspective of a heritage site",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "userName": { "type": "string" },
+        "userAvatar": { "type": "string" },
+        "storyId": { "type": "string" },
+        "type": { "type": "string", "enum": ["photo", "note"] },
+        "content": { "type": "string" },
+        "location": {
+           "type": "object",
+           "properties": {
+              "lat": { "type": "number" },
+              "lng": { "type": "number" }
+           }
+        },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "storyId", "type", "content", "createdAt"]
+    },
+    "verification_requests": {
+      "title": "Curator Verification",
+      "description": "Requests from guides to become verified heritage curators",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "email": { "type": "string" },
+        "fullName": { "type": "string" },
+        "specialization": { "type": "string" },
+        "portfolioUrl": { "type": "string" },
+        "message": { "type": "string" },
+        "status": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "fullName", "specialization", "status", "createdAt"]
+    },
+    "narrative_drafts": {
+      "title": "Narrative Draft",
+      "description": "Multi-version AI-generated story draft with editable sections",
+      "type": "object",
+      "properties": {
+        "tourId": { "type": "string" },
+        "userId": { "type": "string" },
+        "version": { "type": "integer" },
+        "style": { "type": "string", "enum": ["poetic", "documentary", "editorial", "concise"] },
+        "language": { "type": "string" },
+        "outline": { "type": "array", "items": { "type": "string" } },
+        "sections": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "title": { "type": "string" },
+              "content": { "type": "string" },
+              "fragmentIds": { "type": "array", "items": { "type": "string" } }
+            }
+          }
+        },
+        "metadata": {
+          "type": "object",
+          "properties": {
+            "title": { "type": "string" },
+            "subtitle": { "type": "string" },
+            "tags": { "type": "array", "items": { "type": "string" } }
+          }
+        },
+        "status": { "type": "string", "enum": ["processing", "completed", "error"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["tourId", "userId", "version", "status", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": { "schema": "users", "description": "User profile collection" },
+    "/stories/{storyId}": { "schema": "stories", "description": "Global story archive" },
+    "/journal/{journalId}": { "schema": "journal", "description": "User saved stories" },
+    "/resonations/{resonationId}": { "schema": "resonations", "description": "Story likes" },
+    "/bookings/{bookingId}": { "schema": "bookings", "description": "Booking transactions" },
+    "/follows/{followId}": { "schema": "follows", "description": "Social graph" },
+    "/reviews/{reviewId}": { "schema": "reviews", "description": "Feedback loop" },
+    "/collections/{collectionId}": { "schema": "collections", "description": "Curated story groups" },
+    "/analytics_events/{eventId}": { "schema": "analytics_events", "description": "Engagement data" },
+    "/tours/{tourId}": { "schema": "tours", "description": "Current explorations" },
+    "/moment_drafts/{momentId}": { "schema": "moment_drafts", "description": "Unprocessed moments" },
+    "/timeline_sections/{sectionId}": { "schema": "timeline_sections", "description": "Timeline organization blocks" },
+    "/captures/{captureId}": { "schema": "captures", "description": "Public community echoes" },
+    "/verification_requests/{requestId}": { "schema": "verification_requests", "description": "Curation identity vetting" },
+    "/narrative_drafts/{draftId}": { "schema": "narrative_drafts", "description": "AI-generated narrative versions" }
+  }
+}

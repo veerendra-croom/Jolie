@@ -1,0 +1,14 @@
+{
+  "name": "Jolie",
+  "description": "An AI travel co-pilot for professional guides and modern explorers, delivering a distinguished concierge experience with curated historical insights and real-time support.",
+  "requestFramePermissions": [
+    "camera",
+    "microphone",
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "AI-powered story generation",
+    "Real-time tour guiding",
+    "Boutique booking management"
+  ]
+}
